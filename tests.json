@@ -189,6 +189,57 @@
             "target_length": 20,
             "lang": "ja",
             "weights": false
+        },
+        {
+            "comment": "byte limit only, exactly at limit",
+            "expected": "\u00e9\u00e9\u00e9",
+            "text": "\u00e9\u00e9\u00e9",
+            "target_length": null,
+            "target_length_bytes": 6
+        },
+        {
+            "comment": "byte limit only, ellipsis is three bytes",
+            "expected": "\u00e9 \u00e9\u2026",
+            "text": "\u00e9 \u00e9 \u00e9 \u00e9",
+            "target_length": null,
+            "target_length_bytes": 10
+        },
+        {
+            "comment": "byte limit, no word boundary",
+            "expected": "\ud83d\ude00\ud83d\ude00\u2026",
+            "text": "\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+            "target_length": null,
+            "target_length_bytes": 11
+        },
+        {
+            "comment": "byte limit includes permalink",
+            "expected": "\u00e9 \u00e9 \u00e9\u2026 http://x.co/\u00fc",
+            "text": "\u00e9 \u00e9 \u00e9 \u00e9 \u00e9 \u00e9 \u00e9 \u00e9 \u00e9 \u00e9",
+            "permalink": "http://x.co/\u00fc",
+            "target_length": null,
+            "target_length_bytes": 26
+        },
+        {
+            "comment": "byte limit ignores link_length",
+            "expected": "foo http://w.co/bar\u2026",
+            "text": "foo http://w.co/bar baz",
+            "target_length": 20,
+            "link_length": 5,
+            "target_length_bytes": 22
+        },
+        {
+            "comment": "both limits, character limit is stricter",
+            "expected": "word word word\u2026",
+            "text": "word word word word",
+            "target_length": 16,
+            "target_length_bytes": 100
+        },
+        {
+            "comment": "both limits, byte limit is stricter",
+            "expected": "\u00e9 \u00e9\u2026",
+            "text": "\u00e9 \u00e9 \u00e9 \u00e9",
+            "target_length": 100,
+            "target_length_bytes": 10
         }
     ]
 }
